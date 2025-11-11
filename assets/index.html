@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Line Test Results - PulseCall Monitor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #1e1e1e;
+      color: #39ff14;
+      font-family: 'Saira', sans-serif;
+      padding: 2rem;
+    }
+    .table, .dataTable {
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+    .status-pass {
+      color: #00ff00;
+      font-weight: bold;
+    }
+    .status-fail {
+      color: #ff3333;
+      font-weight: bold;
+    }
+    .badge {
+      font-size: 0.9rem;
+      padding: 0.5em 0.75em;
+    }
+    .audio-link {
+      font-size: 0.85rem;
+      color: #00ffff;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .audio-link:hover {
+      color: #00cccc;
+    }
+    h1 {
+      color: #39ff14;
+      text-shadow: 0 0 10px #39ff14;
+    }
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_filter,
+    .dataTables_wrapper .dataTables_info,
+    .dataTables_wrapper .dataTables_paginate {
+      color: #39ff14;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="text-center mb-4">Line Test Results</h1>
+
+    <table id="testResultsTable" class="display table table-dark table-striped" style="width:100%">
+      <thead>
+        <tr>
+          <th>Phone Number</th>
+          <th>Test Time</th>
+          <th>Scenario</th>
+          <th>Expected Message</th>
+          <th>Heard Message</th>
+          <th>Status</th>
+          <th>Audio Log</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <!-- Data will be populated dynamically -->
+      </tbody>
+    </table>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script>
+    let dataTable;
+
+    async function fetchTestResults() {
+      try {
+        // Fetch all active phone lines
+        const response = await fetch('/test-results');
+        const data = await response.json();
+        
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+        
+        // Populate table with test results
+        (data.results || []).forEach(result => {
+          const row = document.createElement('tr');
+          
+          const statusBadge = result.status === 'PASS' 
+            ? '<span class="badge bg-success">PASS</span>'
+            : '<span class="badge bg-danger">FAIL</span>';
+          
+          // Recording link with play and download options (renamed to Audio Log)
+          let recordingLink = '<span style="color:#666">Not Available</span>';
+          if (result.recording_url) {
+            // Twilio recordings need .mp3 extension and authentication
+            const recordingUrlWithFormat = result.recording_url.includes('.mp3') 
+              ? result.recording_url 
+              : `${result.recording_url}.mp3`;
+            recordingLink = `
+              <a href="${recordingUrlWithFormat}" class="audio-link" target="_blank" title="Play recording">🎵 Play</a>
+              <span style="color:#444"> | </span>
+              <a href="${recordingUrlWithFormat}?Download=true" class="audio-link" download title="Download recording">⬇️ Download</a>
+            `;
+          }
+          
+          const testTime = new Date(result.ts).toLocaleString('en-US', {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          });
+          
+          row.innerHTML = `
+            <td>${result.e164 || 'N/A'}</td>
+            <td>${testTime}</td>
+            <td>${formatScenario(result.scenario)}</td>
+            <td>${result.expected_message || 'N/A'}</td>
+            <td>${result.heard_message || 'N/A'}</td>
+            <td>${statusBadge}</td>
+            <td>${recordingLink}</td>
+          `;
+          
+          tbody.appendChild(row);
+        });
+        
+        // Initialize or refresh DataTable
+        if (dataTable) {
+          dataTable.destroy();
+        }
+        dataTable = $('#testResultsTable').DataTable({
+          order: [[1, 'desc']], // Sort by test time descending
+          pageLength: 25
+        });
+        
+      } catch (err) {
+        console.error('Error fetching test results:', err);
+      }
+    }
+    
+    function formatScenario(scenario) {
+      const map = {
+        'business_hours': 'Business Hours',
+        'after_hours': 'After Hours',
+        'holiday': 'Holiday'
+      };
+      return map[scenario] || scenario;
+    }
+
+    // Fetch results on page load
+    $(document).ready(function () {
+      fetchTestResults();
+      
+      // Refresh every 30 seconds
+      setInterval(fetchTestResults, 30000);
+    });
+  </script>
+</body>
+</html>

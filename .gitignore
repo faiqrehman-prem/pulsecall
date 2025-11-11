@@ -1,0 +1,28 @@
+# IDE files
+.vscode/
+
+# Build output
+out/
+
+# Logs
+logs/
+
+# Node modules (if applicable for TypeScript project)
+node_modules/
+
+# Build artifacts
+dist/
+
+output/*
+
+.env
+
+LICENSE
+
+values.json
+
+README.md
+
+CODE_OF_CONDUCT.md
+
+CONTRIBUTING.md

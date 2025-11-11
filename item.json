@@ -1,0 +1,16 @@
+{
+  "PK": { "S": "COMPANY#acme-123" },
+  "SK": { "S": "PHONENUMBER#+19082193811" },
+  "e164": { "S": "+19082193811" },
+  "description": { "S": "Contact number" },
+  "active": { "BOOL": true },
+  "prompt_version": { "S": "v1" },
+  "expected_signals": {
+    "M": {
+      "connectivity_ok": { "BOOL": true },
+      "ivr_present": { "BOOL": true },
+      "voicemail": { "BOOL": false },
+      "greeting_phrase": { "S": "Thank you for calling us" }
+    }
+  }
+}

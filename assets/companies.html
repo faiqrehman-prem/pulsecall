@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Companies Management - PulseCall Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #1e1e1e;
+      color: #39ff14;
+      font-family: 'Saira', sans-serif;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .navbar {
+      background-color: #0a0a0a;
+      padding: 1rem 2rem;
+      border-bottom: 2px solid #39ff14;
+      margin-bottom: 2rem;
+    }
+    
+    .navbar a {
+      color: #39ff14;
+      text-decoration: none;
+      padding: 0.5rem 1.5rem;
+      margin: 0 0.5rem;
+      border-radius: 0.3rem;
+      transition: all 0.3s;
+    }
+    
+    .navbar a:hover {
+      background-color: #39ff14;
+      color: #000;
+    }
+    
+    h1, h2, h3 {
+      color: #39ff14;
+      text-shadow: 0 0 10px #39ff14;
+    }
+    
+    .container-fluid {
+      padding: 0 2rem 2rem 2rem;
+    }
+    
+    .nav-tabs .nav-link {
+      color: #39ff14;
+      background-color: #2a2a2a;
+      border: 1px solid #555;
+      margin-right: 0.5rem;
+    }
+    
+    .nav-tabs .nav-link.active {
+      background-color: #39ff14;
+      color: #000;
+      border-color: #39ff14;
+    }
+    
+    .card {
+      background-color: #2a2a2a;
+      border: 1px solid #39ff14;
+      margin-bottom: 1.5rem;
+      color: #39ff14;
+    }
+    
+    .card-header {
+      background-color: #1a1a1a;
+      border-bottom: 1px solid #39ff14;
+      font-weight: bold;
+    }
+    
+    .btn-primary {
+      background-color: #39ff14;
+      color: #000;
+      border: none;
+      font-weight: bold;
+    }
+    
+    .btn-primary:hover {
+      background-color: #2ed60d;
+      color: #000;
+    }
+    
+    .btn-danger {
+      background-color: #ff3333;
+      border: none;
+    }
+    
+    .btn-warning {
+      background-color: #ffaa00;
+      color: #000;
+      border: none;
+    }
+    
+    .form-control, .form-select {
+      background-color: #1a1a1a;
+      color: #39ff14;
+      border: 1px solid #555;
+    }
+    
+    .form-control:focus, .form-select:focus {
+      background-color: #1a1a1a;
+      color: #39ff14;
+      border-color: #39ff14;
+      box-shadow: 0 0 5px #39ff14;
+    }
+    
+    .form-label {
+      color: #39ff14;
+      font-weight: 500;
+    }
+    
+    table {
+      color: #39ff14;
+    }
+    
+    .table-dark {
+      background-color: #2a2a2a;
+    }
+    
+    .table-dark th {
+      background-color: #1a1a1a;
+      border-color: #39ff14;
+    }
+    
+    .table-dark td {
+      border-color: #555;
+    }
+    
+    .badge {
+      font-size: 0.85rem;
+    }
+    
+    .modal-content {
+      background-color: #2a2a2a;
+      border: 2px solid #39ff14;
+      color: #39ff14;
+    }
+    
+    .modal-header {
+      border-bottom: 1px solid #39ff14;
+    }
+    
+    .modal-footer {
+      border-top: 1px solid #39ff14;
+    }
+    
+    .btn-close {
+      filter: invert(1);
+    }
+    
+    .alert {
+      border-radius: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .company-item {
+      background-color: #1e1e1e;
+      border: 1px solid #555;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .company-item:hover {
+      border-color: #39ff14;
+    }
+    
+    .phone-line-card {
+      background-color: #252525;
+      border: 1px solid #666;
+      border-radius: 0.4rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .phone-line-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-bottom: 1px solid #444;
+      margin-bottom: 1rem;
+    }
+    
+    .phone-line-header:hover {
+      background-color: #2a2a2a;
+    }
+    
+    .expand-icon {
+      transition: transform 0.3s;
+      font-size: 1.2rem;
+    }
+    
+    .expand-icon.expanded {
+      transform: rotate(90deg);
+    }
+    
+    .phone-details {
+      display: none;
+      padding: 1rem;
+      background-color: #1a1a1a;
+      border-radius: 0.3rem;
+      margin-top: 1rem;
+    }
+    
+    .phone-details.show {
+      display: block;
+    }
+    
+    .subsection {
+      background-color: #202020;
+      border: 1px solid #444;
+      border-radius: 0.3rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .subsection h5 {
+      color: #39ff14;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #39ff14;
+      padding-bottom: 0.5rem;
+    }
+    
+    .holiday-item {
+      background-color: #2a2a2a;
+      border: 1px solid #555;
+      border-radius: 0.3rem;
+      padding: 0.8rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .text-muted {
+      color: #888 !important;
+    }
+    
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #333;
+    }
+    
+    .info-row:last-child {
+      border-bottom: none;
+    }
+    
+    .info-label {
+      color: #888;
+      font-weight: 500;
+    }
+    
+    .info-value {
+      color: #39ff14;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <div class="navbar">
+    <a href="/admin">🏠 Admin Dashboard</a>
+    <a href="/companies">🏢 Companies Management</a>
+    <a href="/ui">📊 Test Results</a>
+  </div>
+
+  <div class="container-fluid">
+    <h1 class="text-center mb-4">📂 Companies & Configuration Management</h1>
+    
+    <!-- Alert container -->
+    <div id="alertContainer"></div>
+    
+    <!-- Action Buttons -->
+    <div class="row mb-4">
+      <div class="col-md-12">
+        <button class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#addCompanyModal">
+          🏢 Add New Company
+        </button>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addPhoneLineModal">
+          ➕ Add New Phone Line
+        </button>
+      </div>
+    </div>
+    
+    <!-- Companies List -->
+    <div id="companiesList">
+      <!-- Companies will be loaded here -->
+    </div>
+  </div>
+
+  <!-- Add Company Modal -->
+  <div class="modal fade" id="addCompanyModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Add New Company</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addCompanyForm">
+            <div class="mb-3">
+              <label class="form-label">Company ID*</label>
+              <input type="text" class="form-control" id="newCompanyId" placeholder="acme-corp" required>
+              <small class="text-muted">Use lowercase with hyphens (e.g., acme-corp, tech-solutions)</small>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Company Name*</label>
+              <input type="text" class="form-control" id="newCompanyName" placeholder="Acme Corporation" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <textarea class="form-control" id="newCompanyDescription" rows="2" placeholder="Brief description of the company"></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-success" onclick="addCompany()">Add Company</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Phone Line Modal -->
+  <div class="modal fade" id="addPhoneLineModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Add New Phone Line</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addPhoneLineForm">
+            <div class="mb-3">
+              <label class="form-label">Phone Number (E.164 format)*</label>
+              <input type="text" class="form-control" id="phoneNumber" placeholder="+19082193811" required>
+              <small class="text-muted">Format: +1XXXXXXXXXX</small>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Company*</label>
+              <select class="form-select" id="companyId" required>
+                <option value="">Select a company...</option>
+              </select>
+              <small class="text-muted">Tip: Add a new company first using "Add New Company" button</small>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <input type="text" class="form-control" id="description" placeholder="Main office line">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Timezone*</label>
+              <select class="form-select" id="timezone" required>
+                <option value="America/New_York">America/New_York (EST/EDT)</option>
+                <option value="America/Chicago">America/Chicago (CST/CDT)</option>
+                <option value="America/Denver">America/Denver (MST/MDT)</option>
+                <option value="America/Los_Angeles">America/Los_Angeles (PST/PDT)</option>
+                <option value="America/Phoenix">America/Phoenix (MST - No DST)</option>
+                <option value="America/Anchorage">America/Anchorage (AKST/AKDT)</option>
+                <option value="Pacific/Honolulu">Pacific/Honolulu (HST)</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Active</label>
+              <select class="form-select" id="active">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </div>
+            <hr>
+            <h6>Business Hours</h6>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Start Time*</label>
+                <input type="time" class="form-control" id="startTime" value="09:00" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">End Time*</label>
+                <input type="time" class="form-control" id="endTime" value="17:00" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Working Days*</label>
+              <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="1" id="day1" checked>
+                  <label class="form-check-label" for="day1">Mon</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="2" id="day2" checked>
+                  <label class="form-check-label" for="day2">Tue</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="3" id="day3" checked>
+                  <label class="form-check-label" for="day3">Wed</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="4" id="day4" checked>
+                  <label class="form-check-label" for="day4">Thu</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="5" id="day5" checked>
+                  <label class="form-check-label" for="day5">Fri</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="6" id="day6">
+                  <label class="form-check-label" for="day6">Sat</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="0" id="day0">
+                  <label class="form-check-label" for="day0">Sun</label>
+                </div>
+              </div>
+              <small class="text-muted">Select the days this phone line is operational</small>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Business Hours Greeting*</label>
+              <textarea class="form-control" id="greeting" rows="2" required>Thank you for calling</textarea>
+              <small class="text-muted">Played during working days within business hours</small>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">After Hours Greeting*</label>
+              <textarea class="form-control" id="afterHoursGreeting" rows="2" required>Our office is currently closed. Please call back during business hours.</textarea>
+              <small class="text-muted">Played on working days OUTSIDE business hours</small>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Weekend/Non-Working Days Greeting*</label>
+              <textarea class="form-control" id="weekendGreeting" rows="2" required>We are closed on weekends. Please call back on Monday.</textarea>
+              <small class="text-muted">Played on non-working days (e.g., Saturday, Sunday)</small>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="addPhoneLine()">Add Phone Line</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Phone Line Modal -->
+  <div class="modal fade" id="editPhoneLineModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Phone Line</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editPhoneLineForm">
+            <input type="hidden" id="editPhoneNumber">
+            <div class="mb-3">
+              <label class="form-label">Company ID*</label>
+              <input type="text" class="form-control" id="editCompanyId" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <input type="text" class="form-control" id="editDescription">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Timezone*</label>
+              <select class="form-select" id="editTimezone" required>
+                <option value="America/New_York">America/New_York (EST/EDT)</option>
+                <option value="America/Chicago">America/Chicago (CST/CDT)</option>
+                <option value="America/Denver">America/Denver (MST/MDT)</option>
+                <option value="America/Los_Angeles">America/Los_Angeles (PST/PDT)</option>
+                <option value="America/Phoenix">America/Phoenix (MST - No DST)</option>
+                <option value="America/Anchorage">America/Anchorage (AKST/AKDT)</option>
+                <option value="Pacific/Honolulu">Pacific/Honolulu (HST)</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Active</label>
+              <select class="form-select" id="editActive">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="updatePhoneLine()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Business Hours Modal -->
+  <div class="modal fade" id="editBusinessHoursModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Business Hours</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editBusinessHoursForm">
+            <input type="hidden" id="bhPhoneNumber">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Start Time*</label>
+                <input type="time" class="form-control" id="bhStartTime" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">End Time*</label>
+                <input type="time" class="form-control" id="bhEndTime" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Working Days*</label>
+              <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem;">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="1" id="bhDay1" checked>
+                  <label class="form-check-label" for="bhDay1">Monday</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="2" id="bhDay2" checked>
+                  <label class="form-check-label" for="bhDay2">Tuesday</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="3" id="bhDay3" checked>
+                  <label class="form-check-label" for="bhDay3">Wednesday</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="4" id="bhDay4" checked>
+                  <label class="form-check-label" for="bhDay4">Thursday</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="5" id="bhDay5" checked>
+                  <label class="form-check-label" for="bhDay5">Friday</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="6" id="bhDay6">
+                  <label class="form-check-label" for="bhDay6">Saturday</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="0" id="bhDay0">
+                  <label class="form-check-label" for="bhDay0">Sunday</label>
+                </div>
+              </div>
+              <small class="text-muted">Select the days this phone line is operational</small>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Business Hours Greeting*</label>
+              <textarea class="form-control" id="bhGreeting" rows="2" required></textarea>
+              <small class="text-muted">Played during working days within business hours</small>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">After Hours Greeting*</label>
+              <textarea class="form-control" id="bhAfterHoursGreeting" rows="2" required></textarea>
+              <small class="text-muted">Played on working days OUTSIDE business hours</small>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Weekend/Non-Working Days Greeting*</label>
+              <textarea class="form-control" id="bhWeekendGreeting" rows="2" required></textarea>
+              <small class="text-muted">Played on non-working days (e.g., Saturday, Sunday)</small>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="updateBusinessHours()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Holiday Modal -->
+  <div class="modal fade" id="addHolidayModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Add Holiday</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addHolidayForm">
+            <div class="mb-3">
+              <label class="form-label">Phone Number*</label>
+              <select class="form-select" id="holidayPhoneNumber" required>
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Holiday Name*</label>
+              <input type="text" class="form-control" id="holidayName" placeholder="Christmas" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Date*</label>
+              <input type="date" class="form-control" id="holidayDate" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Holiday Message*</label>
+              <textarea class="form-control" id="holidayMessage" rows="3" placeholder="We are closed for Christmas. We will reopen on December 26th." required></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="addHoliday()">Add Holiday</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let allPhoneLines = [];
+    let allBusinessHours = {};
+    let allHolidays = {};
+    let allCompanies = {}; // Store company metadata
+
+    function showAlert(message, type = 'success') {
+      const alertDiv = document.createElement('div');
+      alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+      alertDiv.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      `;
+      document.getElementById('alertContainer').appendChild(alertDiv);
+      setTimeout(() => alertDiv.remove(), 5000);
+    }
+
+    function formatWorkingDays(workingDays) {
+      const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      if (!workingDays || workingDays.length === 0) return 'None';
+      return workingDays.map(d => dayNames[d]).join(', ');
+    }
+
+    function togglePhoneDetails(phoneNumber) {
+      const detailsDiv = document.getElementById(`details-${phoneNumber.replace(/\+/g, '')}`);
+      const icon = document.getElementById(`icon-${phoneNumber.replace(/\+/g, '')}`);
+      
+      if (detailsDiv.classList.contains('show')) {
+        detailsDiv.classList.remove('show');
+        icon.classList.remove('expanded');
+      } else {
+        detailsDiv.classList.add('show');
+        icon.classList.add('expanded');
+      }
+    }
+
+    async function loadAllData() {
+      try {
+        // Load phone lines
+        const phoneLinesRes = await fetch('/api/phone-lines');
+        const phoneLinesData = await phoneLinesRes.json();
+        allPhoneLines = phoneLinesData.phoneLines || [];
+        
+        // Load business hours - clear before loading
+        allBusinessHours = {};
+        const bhRes = await fetch('/api/business-hours');
+        const bhData = await bhRes.json();
+        (bhData.businessHours || []).forEach(bh => {
+          allBusinessHours[bh.phone_number] = bh;
+        });
+        
+        // Load holidays - clear before loading
+        allHolidays = {};
+        const holidaysRes = await fetch('/api/holidays');
+        const holidaysData = await holidaysRes.json();
+        console.log('Loaded holidays from API:', holidaysData.holidays);
+        (holidaysData.holidays || []).forEach(holiday => {
+          if (!allHolidays[holiday.phone_number]) {
+            allHolidays[holiday.phone_number] = [];
+          }
+          console.log('Adding holiday:', holiday.holiday_name, 'with message:', holiday.expected_message);
+          allHolidays[holiday.phone_number].push(holiday);
+        });
+        
+        // Extract unique companies from phone lines
+        allCompanies = {};
+        allPhoneLines.forEach(line => {
+          if (line.company_id && !allCompanies[line.company_id]) {
+            allCompanies[line.company_id] = {
+              company_id: line.company_id,
+              name: line.company_id, // Default to ID
+              phone_count: 0
+            };
+          }
+          if (allCompanies[line.company_id]) {
+            allCompanies[line.company_id].phone_count++;
+          }
+        });
+        
+        renderCompanies();
+        updateCompanyDropdowns();
+        updateHolidayPhoneDropdown();
+        
+      } catch (err) {
+        console.error('Error loading data:', err);
+        showAlert('Error loading data', 'danger');
+      }
+    }
+
+    function renderCompanies() {
+      const container = document.getElementById('companiesList');
+      container.innerHTML = '';
+      
+      if (allPhoneLines.length === 0) {
+        container.innerHTML = '<p class="text-center">No phone lines found. Click "Add New Phone Line" to get started.</p>';
+        return;
+      }
+      
+      // Group by company
+      const byCompany = {};
+      allPhoneLines.forEach(line => {
+        const cid = line.company_id || 'unknown';
+        if (!byCompany[cid]) byCompany[cid] = [];
+        byCompany[cid].push(line);
+      });
+      
+      Object.keys(byCompany).sort().forEach(companyId => {
+        const companyDiv = document.createElement('div');
+        companyDiv.className = 'company-item';
+        
+        let phoneLinesHtml = '';
+        byCompany[companyId].forEach(line => {
+          const phoneId = line.phone_number.replace(/\+/g, '');
+          const activeClass = line.active ? 'success' : 'secondary';
+          const bh = allBusinessHours[line.phone_number];
+          const holidays = allHolidays[line.phone_number] || [];
+          
+          phoneLinesHtml += `
+            <div class="phone-line-card">
+              <div class="phone-line-header" onclick="togglePhoneDetails('${line.phone_number}')">
+                <div>
+                  <h5 style="margin:0; display:inline-block;">📞 ${line.phone_number}</h5>
+                  <span class="badge bg-${activeClass}" style="margin-left:1rem;">${line.active ? 'Active' : 'Inactive'}</span>
+                </div>
+                <div>
+                  <button class="btn btn-sm btn-warning" onclick="event.stopPropagation(); editPhoneLine('${line.phone_number}')">✏️ Edit</button>
+                  <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deletePhoneLine('${line.phone_number}')">🗑️ Delete</button>
+                  <span class="expand-icon" id="icon-${phoneId}">▶</span>
+                </div>
+              </div>
+              
+              <div class="phone-details" id="details-${phoneId}">
+                <!-- Basic Info -->
+                <div class="subsection">
+                  <h5>📋 Basic Information</h5>
+                  <div class="info-row">
+                    <span class="info-label">Description:</span>
+                    <span class="info-value">${line.description || 'N/A'}</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-label">Timezone:</span>
+                    <span class="info-value">${line.time_zone}</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-label">Company ID:</span>
+                    <span class="info-value">${line.company_id}</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-label">Created:</span>
+                    <span class="info-value">${line.created_at ? new Date(line.created_at).toLocaleString() : 'N/A'}</span>
+                  </div>
+                </div>
+                
+                <!-- Business Hours -->
+                <div class="subsection">
+                  <h5>
+                    🕐 Business Hours
+                    <button class="btn btn-sm btn-warning float-end" onclick="editBusinessHours('${line.phone_number}')">✏️ Edit</button>
+                  </h5>
+                  ${bh ? `
+                    <div class="info-row">
+                      <span class="info-label">Hours:</span>
+                      <span class="info-value">${bh.start_time} - ${bh.end_time}</span>
+                    </div>
+                    <div class="info-row">
+                      <span class="info-label">Working Days:</span>
+                      <span class="info-value">${formatWorkingDays(bh.working_days || [1,2,3,4,5])}</span>
+                    </div>
+                    <div class="info-row">
+                      <span class="info-label">Business Hours Greeting:</span>
+                      <span class="info-value">"${bh.greeting}"</span>
+                    </div>
+                    <div class="info-row">
+                      <span class="info-label">After Hours Greeting:</span>
+                      <span class="info-value">"${bh.after_hours_greeting}"</span>
+                    </div>
+                    <div class="info-row">
+                      <span class="info-label">Weekend Greeting:</span>
+                      <span class="info-value">"${bh.weekend_greeting || bh.after_hours_greeting || 'We are closed on weekends'}"</span>
+                    </div>
+                  ` : '<p class="text-muted">No business hours configured</p>'}
+                </div>
+                
+                <!-- Holidays -->
+                <div class="subsection">
+                  <h5>
+                    🎉 Holidays (${holidays.length})
+                    <button class="btn btn-sm btn-primary float-end" onclick="showAddHolidayModal('${line.phone_number}')">➕ Add Holiday</button>
+                  </h5>
+                  ${holidays.length > 0 ? holidays.map(h => `
+                    <div class="holiday-item">
+                      <div>
+                        <strong>${h.holiday_name}</strong> - ${h.holiday_date}
+                        <br>
+                        <small class="text-muted">"${h.expected_message || '(No message set)'}"</small>
+                      </div>
+                      <button class="btn btn-sm btn-danger" onclick="deleteHoliday('${line.phone_number}', '${h.holiday_date}')">🗑️</button>
+                    </div>
+                  `).join('') : '<p class="text-muted">No holidays configured</p>'}
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        
+        const companyInfo = allCompanies[companyId];
+        const companyName = companyInfo ? companyInfo.name : companyId;
+        const displayName = companyName !== companyId ? `${companyName} (${companyId})` : companyId;
+        
+        companyDiv.innerHTML = `
+          <h3>🏢 ${displayName} <small class="text-muted">(${byCompany[companyId].length} phone line${byCompany[companyId].length > 1 ? 's' : ''})</small></h3>
+          ${phoneLinesHtml}
+        `;
+        
+        container.appendChild(companyDiv);
+      });
+    }
+
+    function updateCompanyDropdowns() {
+      // Update the company dropdown in Add Phone Line modal
+      const companySelect = document.getElementById('companyId');
+      companySelect.innerHTML = '<option value="">Select a company...</option>';
+      
+      Object.keys(allCompanies).sort().forEach(companyId => {
+        const option = document.createElement('option');
+        option.value = companyId;
+        option.textContent = `${allCompanies[companyId].name} (${companyId})`;
+        companySelect.appendChild(option);
+      });
+      
+      // Update edit phone line modal if it exists
+      const editCompanySelect = document.getElementById('editCompanyId');
+      if (editCompanySelect && editCompanySelect.tagName === 'SELECT') {
+        editCompanySelect.innerHTML = '<option value="">Select a company...</option>';
+        Object.keys(allCompanies).sort().forEach(companyId => {
+          const option = document.createElement('option');
+          option.value = companyId;
+          option.textContent = `${allCompanies[companyId].name} (${companyId})`;
+          editCompanySelect.appendChild(option);
+        });
+      }
+    }
+
+    function updateHolidayPhoneDropdown() {
+      const select = document.getElementById('holidayPhoneNumber');
+      select.innerHTML = '<option value="">Select a phone line...</option>';
+      allPhoneLines.forEach(line => {
+        const option = document.createElement('option');
+        option.value = line.phone_number;
+        option.textContent = `${line.phone_number} (${line.company_id})`;
+        select.appendChild(option);
+      });
+    }
+
+    function showAddHolidayModal(phoneNumber) {
+      document.getElementById('holidayPhoneNumber').value = phoneNumber;
+      new bootstrap.Modal(document.getElementById('addHolidayModal')).show();
+    }
+
+    async function addCompany() {
+      const companyId = document.getElementById('newCompanyId').value.trim();
+      const companyName = document.getElementById('newCompanyName').value.trim();
+      const description = document.getElementById('newCompanyDescription').value.trim();
+      
+      if (!companyId || !companyName) {
+        showAlert('Please fill in Company ID and Company Name', 'warning');
+        return;
+      }
+      
+      // Validate company ID format (lowercase, hyphens only)
+      if (!/^[a-z0-9-]+$/.test(companyId)) {
+        showAlert('Company ID must be lowercase letters, numbers, and hyphens only', 'warning');
+        return;
+      }
+      
+      // Check if company already exists
+      if (allCompanies[companyId]) {
+        showAlert('A company with this ID already exists', 'warning');
+        return;
+      }
+      
+      // Add to local store
+      allCompanies[companyId] = {
+        company_id: companyId,
+        name: companyName,
+        description: description,
+        phone_count: 0,
+        created_at: new Date().toISOString()
+      };
+      
+      showAlert(`Company "${companyName}" added successfully! You can now add phone lines to it.`, 'success');
+      bootstrap.Modal.getInstance(document.getElementById('addCompanyModal')).hide();
+      document.getElementById('addCompanyForm').reset();
+      
+      updateCompanyDropdowns();
+      renderCompanies();
+    }
+
+    async function addPhoneLine() {
+      const phoneNumber = document.getElementById('phoneNumber').value.trim();
+      const companyId = document.getElementById('companyId').value.trim();
+      const description = document.getElementById('description').value.trim();
+      const timezone = document.getElementById('timezone').value;
+      const active = document.getElementById('active').value === 'true';
+      const startTime = document.getElementById('startTime').value;
+      const endTime = document.getElementById('endTime').value;
+      const greeting = document.getElementById('greeting').value.trim();
+      const afterHoursGreeting = document.getElementById('afterHoursGreeting').value.trim();
+      const weekendGreeting = document.getElementById('weekendGreeting').value.trim();
+      
+      // Collect working days from checkboxes
+      const workingDays = [];
+      for (let i = 0; i <= 6; i++) {
+        if (document.getElementById(`day${i}`).checked) {
+          workingDays.push(i);
+        }
+      }
+      
+      if (!phoneNumber || !companyId || !startTime || !endTime || !greeting || !afterHoursGreeting || !weekendGreeting) {
+        showAlert('Please fill in all required fields', 'warning');
+        return;
+      }
+      
+      if (workingDays.length === 0) {
+        showAlert('Please select at least one working day', 'warning');
+        return;
+      }
+      
+      try {
+        const response = await fetch('/api/phone-lines', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            phone_number: phoneNumber,
+            company_id: companyId,
+            description,
+            time_zone: timezone,
+            active,
+            business_hours: {
+              start_time: startTime,
+              end_time: endTime,
+              greeting,
+              after_hours_greeting: afterHoursGreeting,
+              weekend_greeting: weekendGreeting,
+              working_days: workingDays
+            }
+          })
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+          showAlert('Phone line added successfully!', 'success');
+          bootstrap.Modal.getInstance(document.getElementById('addPhoneLineModal')).hide();
+          document.getElementById('addPhoneLineForm').reset();
+          loadAllData();
+        } else {
+          showAlert(result.error || 'Failed to add phone line', 'danger');
+        }
+      } catch (err) {
+        console.error('Error adding phone line:', err);
+        showAlert('Error adding phone line', 'danger');
+      }
+    }
+
+    async function editPhoneLine(phoneNumber) {
+      const line = allPhoneLines.find(l => l.phone_number === phoneNumber);
+      if (!line) return;
+      
+      document.getElementById('editPhoneNumber').value = phoneNumber;
+      document.getElementById('editCompanyId').value = line.company_id;
+      document.getElementById('editDescription').value = line.description || '';
+      document.getElementById('editTimezone').value = line.time_zone;
+      document.getElementById('editActive').value = line.active ? 'true' : 'false';
+      
+      new bootstrap.Modal(document.getElementById('editPhoneLineModal')).show();
+    }
+
+    async function updatePhoneLine() {
+      const phoneNumber = document.getElementById('editPhoneNumber').value;
+      const companyId = document.getElementById('editCompanyId').value.trim();
+      const description = document.getElementById('editDescription').value.trim();
+      const timezone = document.getElementById('editTimezone').value;
+      const active = document.getElementById('editActive').value === 'true';
+      
+      try {
+        const response = await fetch(`/api/phone-lines/${encodeURIComponent(phoneNumber)}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            company_id: companyId,
+            description,
+            time_zone: timezone,
+            active
+          })
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+          showAlert('Phone line updated successfully!', 'success');
+          bootstrap.Modal.getInstance(document.getElementById('editPhoneLineModal')).hide();
+          loadAllData();
+        } else {
+          showAlert(result.error || 'Failed to update phone line', 'danger');
+        }
+      } catch (err) {
+        console.error('Error updating phone line:', err);
+        showAlert('Error updating phone line', 'danger');
+      }
+    }
+
+    async function deletePhoneLine(phoneNumber) {
+      if (!confirm(`Are you sure you want to delete phone line ${phoneNumber}?\n\nThis will also delete:\n- Business hours\n- All holidays\n- All test results\n\nThis action cannot be undone.`)) {
+        return;
+      }
+      
+      try {
+        const response = await fetch(`/api/phone-lines/${encodeURIComponent(phoneNumber)}`, {
+          method: 'DELETE'
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+          showAlert('Phone line deleted successfully!', 'success');
+          loadAllData();
+        } else {
+          showAlert(result.error || 'Failed to delete phone line', 'danger');
+        }
+      } catch (err) {
+        console.error('Error deleting phone line:', err);
+        showAlert('Error deleting phone line', 'danger');
+      }
+    }
+
+    async function editBusinessHours(phoneNumber) {
+      const bh = allBusinessHours[phoneNumber];
+      if (!bh) {
+        showAlert('Business hours not found', 'danger');
+        return;
+      }
+      
+      document.getElementById('bhPhoneNumber').value = phoneNumber;
+      document.getElementById('bhStartTime').value = bh.start_time;
+      document.getElementById('bhEndTime').value = bh.end_time;
+      document.getElementById('bhGreeting').value = bh.greeting;
+      document.getElementById('bhAfterHoursGreeting').value = bh.after_hours_greeting;
+      document.getElementById('bhWeekendGreeting').value = bh.weekend_greeting || bh.after_hours_greeting || 'We are closed on weekends';
+      
+      // Set working days checkboxes (default to Mon-Fri if not specified)
+      const workingDays = bh.working_days || [1, 2, 3, 4, 5];
+      for (let i = 0; i <= 6; i++) {
+        const checkbox = document.getElementById(`bhDay${i}`);
+        if (checkbox) {
+          checkbox.checked = workingDays.includes(i);
+        }
+      }
+      
+      new bootstrap.Modal(document.getElementById('editBusinessHoursModal')).show();
+    }
+
+    async function updateBusinessHours() {
+      const phoneNumber = document.getElementById('bhPhoneNumber').value;
+      const startTime = document.getElementById('bhStartTime').value;
+      const endTime = document.getElementById('bhEndTime').value;
+      const greeting = document.getElementById('bhGreeting').value.trim();
+      const afterHoursGreeting = document.getElementById('bhAfterHoursGreeting').value.trim();
+      const weekendGreeting = document.getElementById('bhWeekendGreeting').value.trim();
+      
+      // Get selected working days
+      const workingDays = [];
+      for (let i = 0; i <= 6; i++) {
+        const checkbox = document.getElementById(`bhDay${i}`);
+        if (checkbox && checkbox.checked) {
+          workingDays.push(i);
+        }
+      }
+      
+      if (workingDays.length === 0) {
+        showAlert('Please select at least one working day', 'warning');
+        return;
+      }
+      
+      try {
+        const response = await fetch(`/api/business-hours/${encodeURIComponent(phoneNumber)}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            start_time: startTime,
+            end_time: endTime,
+            greeting,
+            after_hours_greeting: afterHoursGreeting,
+            weekend_greeting: weekendGreeting,
+            working_days: workingDays
+          })
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+          showAlert('Business hours updated successfully!', 'success');
+          bootstrap.Modal.getInstance(document.getElementById('editBusinessHoursModal')).hide();
+          loadAllData();
+        } else {
+          showAlert(result.error || 'Failed to update business hours', 'danger');
+        }
+      } catch (err) {
+        console.error('Error updating business hours:', err);
+        showAlert('Error updating business hours', 'danger');
+      }
+    }
+
+    async function addHoliday() {
+      const phoneNumber = document.getElementById('holidayPhoneNumber').value;
+      const holidayName = document.getElementById('holidayName').value.trim();
+      const holidayDate = document.getElementById('holidayDate').value;
+      const holidayMessage = document.getElementById('holidayMessage').value.trim();
+      
+      if (!phoneNumber || !holidayName || !holidayDate || !holidayMessage) {
+        showAlert('Please fill in all required fields', 'warning');
+        return;
+      }
+      
+      try {
+        const response = await fetch('/api/holidays', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            phone_number: phoneNumber,
+            holiday_name: holidayName,
+            holiday_date: holidayDate,
+            expected_message: holidayMessage
+          })
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+          showAlert('Holiday added successfully!', 'success');
+          bootstrap.Modal.getInstance(document.getElementById('addHolidayModal')).hide();
+          document.getElementById('addHolidayForm').reset();
+          loadAllData();
+        } else {
+          showAlert(result.error || 'Failed to add holiday', 'danger');
+        }
+      } catch (err) {
+        console.error('Error adding holiday:', err);
+        showAlert('Error adding holiday', 'danger');
+      }
+    }
+
+    async function deleteHoliday(phoneNumber, holidayDate) {
+      if (!confirm(`Are you sure you want to delete this holiday?`)) {
+        return;
+      }
+      
+      try {
+        const response = await fetch(`/api/holidays/${encodeURIComponent(phoneNumber)}/${holidayDate}`, {
+          method: 'DELETE'
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+          showAlert('Holiday deleted successfully!', 'success');
+          loadAllData();
+        } else {
+          showAlert(result.error || 'Failed to delete holiday', 'danger');
+        }
+      } catch (err) {
+        console.error('Error deleting holiday:', err);
+        showAlert('Error deleting holiday', 'danger');
+      }
+    }
+
+    // Load data on page load
+    $(document).ready(function () {
+      loadAllData();
+    });
+  </script>
+</body>
+</html>
